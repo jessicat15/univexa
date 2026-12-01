@@ -1,17 +1,29 @@
-function App() {
+import { Routes, Route, Link } from "react-router";
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+
+function NotFound() {
   return (
-    <div className="min-h-screen bg-brand-50 flex items-center justify-center">
-      <div className="bg-white p-8 rounded-xl shadow-lg text-center">
-        <h1 className="text-4xl font-bold text-brand-800">Univexa</h1>
-        <p className="mt-2 text-slate-600">
-          One campus platform for students, colleges and admins.
-        </p>
-        <button className="mt-6 px-5 py-2 bg-accent-500 text-white rounded-lg hover:bg-accent-600">
-          Get Started
-        </button>
-      </div>
+    <div className="min-h-screen bg-brand-50 flex flex-col items-center justify-center">
+      <h1 className="text-5xl font-bold text-brand-800">404</h1>
+      <p className="mt-2 text-slate-600">This page does not exist.</p>
+      <Link to="/" className="mt-4 text-brand-700 font-medium hover:underline">
+        Go back home
+      </Link>
     </div>
-  )
+  );
 }
 
-export default App
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
+
+export default App;
