@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.univexa.univexa_backend.dto.LoginRequest;
+import com.univexa.univexa_backend.dto.LoginResponse;
 import com.univexa.univexa_backend.dto.RegisterRequest;
 import com.univexa.univexa_backend.dto.UserResponse;
 import com.univexa.univexa_backend.model.User;
@@ -28,5 +30,10 @@ public class AuthController {
     public ResponseEntity<UserResponse> register(@Valid @RequestBody RegisterRequest request) {
         User user = authService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(UserResponse.from(user));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
+        return ResponseEntity.ok(authService.login(request));
     }
 }
